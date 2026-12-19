@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081326">
+<title>Prawiranata's Learning Lab</title>
+<style>
+:root{--bg:#071326;--panel:#10213b;--panel2:#142a49;--line:#294467;--blue:#54b8ff;--gold:#f5c96b;--muted:#9bb0c9;--white:#f4f8ff;--green:#74dfb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#173c65 0,transparent 38%),linear-gradient(145deg,#061020,#0a1930 55%,#071326);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(100%,1050px);margin:auto;padding:26px 20px 34px}.brand{display:flex;align-items:center;gap:13px}.mark{width:46px;height:46px;border:1px solid #4e91c8;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#173e67,#10223c);font-size:23px;box-shadow:0 0 25px #3a9ee533}.brand strong{display:block;letter-spacing:.04em;font-size:15px}.brand small{color:var(--muted);font-size:11px;letter-spacing:.13em;text-transform:uppercase}.rule{height:1px;background:linear-gradient(90deg,#4aa9ee88,transparent);margin:20px 0 28px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:0 0 9px;letter-spacing:-.035em}.intro{color:#b3c5da;margin:0 0 24px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.panel{background:linear-gradient(145deg,#122642ee,#0d1d34ee);border:1px solid var(--line);border-radius:21px;padding:20px;box-shadow:0 18px 50px #0003}.profile-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.profile-head h2,.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:13px}
+.profiles{display:flex;gap:12px;flex-wrap:wrap}.profile{min-width:135px;flex:1;max-width:190px;border:1px solid #365477;background:#10223a;border-radius:16px;padding:14px;text-align:left;color:var(--white);transition:.18s}.profile.active{border-color:var(--blue);background:#163456;box-shadow:0 0 0 2px #54b8ff22}.avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#24496d;font-size:22px;margin-bottom:10px}.profile b{display:block}.profile small{color:var(--muted)}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;color:#061426;background:linear-gradient(135deg,#7bd0ff,#3b9ee9);box-shadow:0 5px 16px #319fe533}.btn.secondary{background:#1b3554;color:#dcecff;border:1px solid #385778;box-shadow:none}.btn.gold{background:linear-gradient(135deg,#ffe39a,#dcae43)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:#0b1a30;border:1px solid #263e5e;border-radius:14px;padding:12px}.stat strong{display:block;font-size:21px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.level-wrap{margin-top:14px}.level-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#c1d3e8;margin-bottom:7px}.track{height:9px;border-radius:99px;background:#071629;overflow:hidden;border:1px solid #294667}.fill{height:100%;width:0;background:linear-gradient(90deg,#329de8,#7bd0ff);border-radius:99px;transition:width .3s}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.program{position:relative;overflow:hidden;min-height:180px;background:linear-gradient(145deg,#142b49,#0d1c32);border:1px solid #2a476b;border-radius:19px;padding:18px;display:flex;flex-direction:column}.program:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-55px;top:-55px;background:#54b8ff12}.program .emoji{font-size:29px;margin-bottom:10px}.program h3{margin:0 0 5px;font-size:18px}.program p{color:#a9bdd3;font-size:12px;margin:0 0 17px;line-height:1.5}.program .btn{align-self:flex-start;margin-top:auto}.program.locked{opacity:.72}.status{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:800;margin-bottom:8px}
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;color:#b6c8dd;margin:0 0 6px}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid #456487;background:#071629;color:white;min-width:0}.field.full{grid-column:1/-1}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0}.reward{border:1px solid #365477;background:#0b1a30;border-radius:14px;padding:13px;margin-top:13px}.reward strong{color:var(--gold)}.history{display:flex;flex-direction:column;gap:9px}.history-item{display:flex;align-items:center;gap:10px;background:#0b1a30;border:1px solid #263e5e;border-radius:12px;padding:11px}.history-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#183858}.history-main{min-width:0;flex:1}.history-main b{display:block;font-size:13px;overflow-wrap:anywhere}.history-main small{color:var(--muted);font-size:11px}.history-xp{color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}.empty{color:var(--muted);font-size:13px;padding:15px 0}
+.footer{text-align:center;color:#8298b3;font-size:11px;margin-top:30px;line-height:1.7}
+.modal{position:fixed;inset:0;background:#020914c9;display:none;place-items:center;padding:20px;z-index:5}.modal.show{display:grid}.dialog{width:min(100%,390px);background:#10223c;border:1px solid #42658c;border-radius:20px;padding:22px}.dialog h2{margin:0 0 7px}.dialog label{display:block;font-size:12px;color:#b6c8dd;margin:14px 0 6px}.dialog input,.dialog select{width:100%;padding:12px;border-radius:10px;border:1px solid #456487;background:#071629;color:white}.actions{display:flex;gap:9px;margin-top:17px}.actions button{flex:1}
+@media(max-width:680px){.shell{padding:20px 14px}.grid,.two-col{grid-template-columns:1fr}.program{min-height:165px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:18px}.profile-head{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="brand"><div class="mark">✦</div><div><strong>PRAWIRANATA'S LEARNING LAB</strong><small>Modern · Playful · Futuristic</small></div></header>
+<div class="rule"></div>
+<div class="eyebrow">Your learning universe</div><h1 id="welcomeTitle">A brighter way to learn.</h1><p class="intro">Choose your learner profile, then jump into an adventure.</p>
+<section class="panel">
+ <div class="profile-head"><div><h2>Who's Learning Today?</h2><div class="muted">Each learner has a personal space on this device.</div></div><button class="btn secondary" id="createBtn">＋ Create Profile</button></div>
+ <div class="profiles" id="profiles"></div>
+ <div class="stats"><div class="stat"><strong id="level">1</strong><span>Level</span></div><div class="stat"><strong id="xp">0</strong><span>Total XP</span></div><div class="stat"><strong id="stars">0</strong><span>Stars</span></div></div>
+ <div class="level-wrap"><div class="level-label"><span id="levelText">Level 1 progress</span><span id="levelProgress">0 / 100 XP</span></div><div class="track"><div class="fill" id="levelFill"></div></div></div>
+</section>
+<div class="section-head"><div><div class="eyebrow">Explore & grow</div><h2>Learning Programs</h2></div><span class="muted">Select a world</span></div>
+<section class="grid">
+ <article class="program"><div class="status">● Available now</div><div class="emoji">🧭</div><h3>English Adventure</h3><p>Explore words, sounds and English through Sound Safari.</p><a class="btn" id="englishLink" href="./english-adventure/">Start Adventure ↗</a></article>
+ <article class="program locked"><div class="status">◷ Coming soon</div><div class="emoji">🔢</div><h3>Math Explorer</h3><p>Discover numbers, patterns and problem-solving missions.</p><button class="btn secondary" disabled>Coming Soon</button></article>
+ <article class="program locked"><div class="status">◷ Coming soon</div><div class="emoji">🔬</div><h3>Science Discovery</h3><p>Explore nature, experiments and the world around us.</p><button class="btn secondary" disabled>Coming Soon</button></article>
+ <article class="program locked"><div class="status">◷ Coming soon</div><div class="emoji">🌱</div><h3>Life Skills Mission</h3><p>Build everyday confidence, habits and useful life skills.</p><button class="btn secondary" disabled>Coming Soon</button></article>
+</section>
+<div class="section-head"><div><div class="eyebrow">Reward learning effort</div><h2>Record a Learning Result</h2></div></div>
+<section class="two-col">
+ <div class="panel">
+  <p class="muted" style="margin-top:0">Until Sound Safari is connected automatically, record a completed activity here. The selected learner receives XP and stars.</p>
+  <div class="formgrid">
+   <div class="field full"><label for="program">Learning program</label><select id="program"><option>English Adventure</option><option>Math Explorer</option><option>Science Discovery</option><option>Life Skills Mission</option></select></div>
+   <div class="field full"><label for="activity">Activity name</label><input id="activity" maxlength="60" placeholder="e.g. Animal Words"></div>
+   <div class="field full"><label for="score">Activity score</label><select id="score"><option value="100">100% — Excellent</option><option value="90">90% — Great</option><option value="80" selected>80% — Good</option><option value="70">70% — Keep going</option><option value="60">60% — Practising</option><option value="40">Below 60% — Learning</option></select></div>
+  </div>
+  <p class="hint">Every completed activity earns 10 base XP. Score adds a bonus: 90–100% +10 XP; 75–89% +7 XP; 60–74% +4 XP; below 60% +2 XP. Every completion earns 1 star, with 1 extra star for a score of 90% or higher.</p>
+  <button class="btn gold" id="recordBtn" style="width:100%">＋ Save Result & Earn Rewards</button>
+  <div class="reward" id="rewardBox" aria-live="polite"><span class="muted">Your reward summary will appear here.</span></div>
+ </div>
+ <div class="panel">
+  <div class="profile-head"><div><h2>Recent Learning</h2><div class="muted" id="historyFor">Select a learner profile</div></div></div>
+  <div class="history" id="history"><div class="empty">No activity recorded yet.</div></div>
+ </div>
+</section>
+<footer class="footer">Prawiranata's Learning Lab<br>Created &amp; Developed by Ryan Nourvien · Since 2026<br>Profiles and learning records are stored locally in this browser on this device. They do not sync across devices yet.</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h2 id="dialogTitle">Create learner profile</h2><p class="muted">Choose a name and an avatar to get started.</p><label for="learnerName">Learner name</label><input id="learnerName" maxlength="18" placeholder="Enter a first name" autocomplete="off"><label for="learnerAvatar">Choose avatar</label><select id="learnerAvatar"><option>🦊</option><option>🐼</option><option>🦁</option><option>🐯</option><option>🐸</option><option>🐬</option><option>🦄</option><option>🚀</option><option>🌟</option><option>🐙</option></select><div class="actions"><button class="btn secondary" id="cancelBtn">Cancel</button><button class="btn" id="saveBtn">Create</button></div></div></div>
+<script>
+(()=>{
+const KEY='pll_learner_profiles_v1';let data={profiles:[],active:null};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&Array.isArray(saved.profiles))data=saved;}catch(e){}
+const $=s=>document.querySelector(s),active=()=>data.profiles.find(p=>p.id===data.active)||null;
+function normalise(){data.profiles.forEach(p=>{p.xp=Number(p.xp)||0;p.stars=Number(p.stars)||0;p.history=Array.isArray(p.history)?p.history:[];p.achievements=Array.isArray(p.achievements)?p.achievements:[];});}
+normalise();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){alert('Could not save. Please check browser storage settings.');}}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function render(){
+ const host=$('#profiles');host.replaceChildren();
+ data.profiles.forEach(p=>{const b=el('button','profile'+(p.id===data.active?' active':''));b.type='button';const av=el('div','avatar',p.avatar||'🌟'),name=el('b','',p.name),sub=el('small','','Learner profile');b.append(av,name,sub);b.onclick=()=>{data.active=p.id;save();render();};host.append(b);});
+ const p=active();$('#welcomeTitle').textContent=p?`Welcome back, ${p.name}.`:'A brighter way to learn.';
+ const xp=p?p.xp:0,level=Math.floor(xp/100)+1,within=xp%100;
+ $('#level').textContent=level;$('#xp').textContent=xp;$('#stars').textContent=p?p.stars:0;
+ $('#levelText').textContent=`Level ${level} progress`;$('#levelProgress').textContent=`${within} / 100 XP`;$('#levelFill').style.width=within+'%';
+ $('#historyFor').textContent=p?`Showing activities for ${p.name}`:'Select a learner profile';
+ const hist=$('#history');hist.replaceChildren();
+ if(!p||!p.history.length){hist.append(el('div','empty','No activity recorded yet.'));}else{
+  p.history.slice(0,6).forEach(item=>{const row=el('div','history-item'),ic=el('div','history-icon','🏅'),main=el('div','history-main'),name=el('b','',item.activity),sub=el('small','',`${item.program} · ${item.score}%`),reward=el('div','history-xp',`+${item.xp} XP`);main.append(name,sub);row.append(ic,main,reward);hist.append(row);});
+ }
+ $('#englishLink').style.opacity=p?'1':'.5';$('#englishLink').style.pointerEvents=p?'auto':'none';
+ $('#englishLink').href=p?('./english-adventure/sound-safari-integrated-test-v3.html?learner='+encodeURIComponent(p.id)):'#';
+ $('#recordBtn').disabled=!p;
+}
+function openModal(){$('#modal').classList.add('show');$('#learnerName').value='';$('#learnerAvatar').value='🦊';$('#learnerName').focus();}
+function closeModal(){$('#modal').classList.remove('show');}
+$('#createBtn').onclick=openModal;$('#cancelBtn').onclick=closeModal;$('#modal').onclick=e=>{if(e.target===$('#modal'))closeModal();};
+$('#saveBtn').onclick=()=>{const name=$('#learnerName').value.trim();if(!name){$('#learnerName').focus();return;}if(data.profiles.some(p=>p.name.toLowerCase()===name.toLowerCase())){alert('That learner profile already exists. Please choose another name.');return;}const p={id:'learner_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),name:name.slice(0,18),avatar:$('#learnerAvatar').value,xp:0,stars:0,history:[],achievements:[],createdAt:new Date().toISOString()};data.profiles.push(p);data.active=p.id;save();closeModal();render();};
+$('#recordBtn').onclick=()=>{const p=active();if(!p){alert('Create or select a learner profile first.');return;}const activity=$('#activity').value.trim();if(!activity){$('#activity').focus();alert('Please enter the activity name.');return;}const score=Number($('#score').value);const bonus=score>=90?10:score>=75?7:score>=60?4:2;const xp=10+bonus,stars=score>=90?2:1;const item={activity:activity.slice(0,60),program:$('#program').value,score,xp,stars,createdAt:new Date().toISOString()};p.xp=(Number(p.xp)||0)+xp;p.stars=(Number(p.stars)||0)+stars;p.history=Array.isArray(p.history)?p.history:[];p.history.unshift(item);save();render();$('#activity').value='';$('#rewardBox').replaceChildren(el('strong','',`+${xp} XP  ·  +${stars} ⭐`),el('div','muted',`${p.name} completed ${item.activity}. Great effort!`));};
+if(!data.profiles.length){const p={id:'learner_'+Date.now().toString(36),name:'Juno',avatar:'🦁',xp:0,stars:0,history:[],achievements:[],createdAt:new Date().toISOString()};data.profiles.push(p);data.active=p.id;save();}
+if(!active())data.active=data.profiles[0]?.id||null;render();
+})();
+</script>
+</body></html>
