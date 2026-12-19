@@ -2,7 +2,7 @@
   "name": "Prawiranata's Learning Lab",
   "short_name": "Learning Lab",
   "description": "Modern, Playful & Futuristic learning adventures.",
-  "start_url": "./dashboard-integrated-test-v3.html",
+  "start_url": "./dashboard-integrated-final.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#071326",
