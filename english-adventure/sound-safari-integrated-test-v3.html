@@ -266,8 +266,7 @@ body[data-layout=landscape] .bcard.trophy{grid-column:auto}
   <div class="top">
     <button class="btn round gold" id="toBadges" aria-label="My Badges">🏅</button>
     <div class="hello" id="mapHello"></div>
-    <button class="btn round blue" id="toWelcome" aria-label="Home">🏠</button>
-    <button class="btn round gold" id="toDashboard" aria-label="Back to Learning Lab">⌂</button>
+    <button class="btn round blue" id="toWelcome" aria-label="Back to Learning Lab Dashboard" title="Back to Learning Lab Dashboard">🏠</button>
   </div>
   <div class="islands" id="islands"></div>
 <div class="brandfoot"><span><img data-logo alt="Prawiranata's Learning Lab - Created &amp; Developed by Ryan Nourvien"></span></div>
@@ -548,17 +547,6 @@ try{
   else{const o=JSON.parse(localStorage.getItem('soundSafari_v1')||'null');if(o&&o.name)S.name=o.name;}
 }catch(e){}
 if(!S.islands)S.islands={};
-const DASH_KEY='pll_learner_profiles_v1';
-let linkedLearnerId='';
-try{
- const params=new URLSearchParams(location.search); linkedLearnerId=params.get('learner')||'';
- const d=JSON.parse(localStorage.getItem(DASH_KEY)||'null');
- if(d&&Array.isArray(d.profiles)){
-  let p=d.profiles.find(x=>x.id===linkedLearnerId);
-  if(!p&&d.active)p=d.profiles.find(x=>x.id===d.active);
-  if(p){linkedLearnerId=p.id;S.name=String(p.name||S.name||'Juno').slice(0,12);}
- }
-}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const nm=()=>S.name||'Juno';
 const isDone=i=>!!(S.islands[i]&&S.islands[i].done);
@@ -706,8 +694,7 @@ function startAdventure(){
 $('#startBtn').onclick=startAdventure;
 bindSeg($('#welcome'));
 nameIn.addEventListener('keydown',e=>{if(e.key==='Enter')startAdventure();});
-$('#toWelcome').onclick=()=>{sfx.tap();nameIn.value=S.name||'';show('welcome','welcome');};
-$('#toDashboard').onclick=()=>{sfx.tap();location.href='../dashboard-integrated-test-v3.html';};
+$('#toWelcome').onclick=()=>{sfx.tap();window.location.href='https://ryanourvien.github.io/PrawiranatasLearningLab/dashboard-integrated-final.html';};
 
 /* ---- map ---- */
 function openMap(){
@@ -762,7 +749,7 @@ function startBatch(i){
   const rec=S.islands[i],run=rec.run;
   const deck=deckFor(i,run),n=Math.ceil(deck.length/BATCHES);
   const words=deck.slice(run.batch*n,(run.batch+1)*n);
-  G={i,words,qs:words.map(w=>makeQ(i,w,run.batch)),qi:0,locked:false,first:true,n,total:deck.length,batchC:0,batchT:0,batchNo:run.batch};
+  G={i,words,qs:words.map(w=>makeQ(i,w,run.batch)),qi:0,locked:false,first:true,n,total:deck.length};
   const d=ISL[i];
   $('#gGuideE').textContent=d.guide;$('#bGuide').textContent=d.guide;
   show('game',d.theme);
@@ -837,7 +824,7 @@ function answer(btn,q){
     btn.classList.add('right');
     $$('.choice').forEach(b=>{if(b!==btn)b.style.opacity=.5;});
     const run=S.islands[G.i].run;
-    run.t++;G.batchT++;if(G.first){run.c++;G.batchC++;}
+    run.t++;if(G.first)run.c++;
     save();
     sfx.ok();
     const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,45);
@@ -853,7 +840,6 @@ function answer(btn,q){
     const go=()=>{if(tA&&tB&&G===tk&&G.qi===qn)nextQ();};
     later(()=>{tA=true;go();},2300);
     say([{t:q.w.w},{t:q.w.id,l:'id',r:.95},{t:msg}],{delay:250,onDone:()=>{tB=true;go();}});
-    later(()=>{if(!tB){tB=true;go();}},7500);
   }else{
     G.first=false;
     btn.classList.add('wrong');
@@ -869,32 +855,9 @@ function nextQ(){
   G.qi++;
   if(G.qi<G.qs.length){renderQ(false);return;}
   const run=S.islands[G.i].run;
-  awardBatchReward(G.i,G.batchNo,G.batchC,G.batchT);
   run.batch++;save();
   if(run.batch>=BATCHES)completeIsland(G.i);
   else breakScreen(G.i);
-}
-
-/* ---- dashboard reward: once per completed batch and learner ---- */
-function awardBatchReward(islandIndex,batchIndex,correct,total){
- try{
-  if(!linkedLearnerId)return;
-  const dashboard=JSON.parse(localStorage.getItem(DASH_KEY)||'null');
-  const learner=dashboard&&Array.isArray(dashboard.profiles)?dashboard.profiles.find(p=>p.id===linkedLearnerId):null;
-  if(!learner)return;
-  learner.soundSafariRewards=learner.soundSafariRewards||{};
-  const rewardKey=`island-${islandIndex}-batch-${batchIndex}`;
-  if(learner.soundSafariRewards[rewardKey])return;
-  const score=total?Math.round(correct/total*100):0;
-  const bonus=score>=90?10:score>=75?7:score>=60?4:2;
-  const xp=10+bonus,stars=score>=90?2:1;
-  learner.xp=(Number(learner.xp)||0)+xp;
-  learner.stars=(Number(learner.stars)||0)+stars;
-  learner.history=Array.isArray(learner.history)?learner.history:[];
-  learner.history.unshift({activity:`Sound Safari – ${ISL[islandIndex].name} · Part ${batchIndex+1}`,program:'English Adventure',score,xp,stars,createdAt:new Date().toISOString()});
-  learner.soundSafariRewards[rewardKey]={score,xp,stars};
-  localStorage.setItem(DASH_KEY,JSON.stringify(dashboard));
- }catch(e){console.warn('Could not sync batch reward',e);}
 }
 
 /* ---- batch break ---- */
